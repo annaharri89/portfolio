@@ -31,7 +31,7 @@ export default function Projects() {
         />
 
         <ProjectCard
-          icon="/korge-solitaire/kmp-solitaire-app-icon.png"
+          icon="/korge-solitaire/app-icon.png"
           title="KMP Card Games"
           description="Built for Batteries Included, LLC: Solitaire and FreeCell rules and tests in a shared Kotlin Multiplatform module, with a lightweight KorGE client exercising the same logic on desktop, web, Android, and iOS."
           tags={[[{ year: '2026', tech: 'Kotlin Multiplatform' }, { tech: 'Kotlin' }, { tech: 'KorGE' }]]}

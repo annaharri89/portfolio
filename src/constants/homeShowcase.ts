@@ -86,7 +86,7 @@ export const HOME_SHOWCASE_PROJECTS: readonly HomeShowcaseProject[] = [
         external: true,
       },
     ],
-    imageUrl: '/korge-solitaire/kmp-solitaire-app-icon.png',
+    imageUrl: '/korge-solitaire/app-icon.png',
     primaryHref: ROUTES.SOLITAIRE,
     primaryLabel: 'Live Demo',
   },

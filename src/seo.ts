@@ -243,7 +243,7 @@ export const ROUTE_SEO: Record<string, RouteSeoEntry> = {
 		description:
 			"How one Kotlin Multiplatform module holds Solitaire and FreeCell rules and tests while a thin KorGE client runs them on Android, iOS, web, and desktop JVM.",
 		canonicalPath: SOLITAIRE_CASE_STUDY_SHARED_ARCHITECTURE_PATH,
-		ogImagePath: "/korge-solitaire/kmp-solitaire-app-icon.png",
+		ogImagePath: "/korge-solitaire/app-icon.png",
 		ogImageAlt: "Kotlin Multiplatform solitaire app icon",
 		twitterCard: "summary_large_image",
 	},
@@ -252,7 +252,7 @@ export const ROUTE_SEO: Record<string, RouteSeoEntry> = {
 		description:
 			"Built for Batteries Included, LLC: shared rules and tests in KMP; KorGE client runs the same logic on web, desktop, Android, and iOS.",
 		canonicalPath: ROUTES.SOLITAIRE,
-		ogImagePath: "/korge-solitaire/kmp-solitaire-app-icon.png",
+		ogImagePath: "/korge-solitaire/app-icon.png",
 		ogImageAlt: "Kotlin Multiplatform solitaire app icon",
 		twitterCard: "summary_large_image",
 	},

@@ -2307,14 +2307,14 @@ svg.github-mark path,
   box-shadow: var(--shadow-md);
 }
 
-.project-header-row > img[src*='kmp-solitaire-app-icon.png'] {
+.project-header-row > img[src*='korge-solitaire/app-icon.png'] {
   display: block;
   border-radius: 22.37%;
   background: transparent;
   object-fit: cover;
 }
 
-.project-title-icon[src*='kmp-solitaire-app-icon.png'] {
+.project-title-icon[src*='korge-solitaire/app-icon.png'] {
   border-radius: 22.37%;
 }
 
