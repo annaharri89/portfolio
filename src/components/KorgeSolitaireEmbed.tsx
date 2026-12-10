@@ -62,17 +62,61 @@ function attachTouchScrollLockToParentDocument(iframe: HTMLIFrameElement) {
   }
 }
 
+/**
+ * The game document blocks scroll chaining (overscroll-behavior: none) and KorGE listens for
+ * wheel on its canvas, so a mouse wheel over the iframe would otherwise never scroll the page.
+ * The game doesn't use the wheel, so forward it to the parent window instead.
+ */
+function attachWheelForwardingToParentWindow(iframe: HTMLIFrameElement) {
+  const childWindow = iframe.contentWindow
+  if (!childWindow) {
+    return () => {}
+  }
+
+  const onWheel = (event: WheelEvent) => {
+    // ctrl/cmd + wheel (and trackpad pinch) is browser zoom; leave it alone.
+    if (event.ctrlKey || event.metaKey) {
+      return
+    }
+    let unit = 1
+    if (event.deltaMode === WheelEvent.DOM_DELTA_LINE) {
+      unit = 16
+    } else if (event.deltaMode === WheelEvent.DOM_DELTA_PAGE) {
+      unit = window.innerHeight
+    }
+    event.preventDefault()
+    window.scrollBy({ left: event.deltaX * unit, top: event.deltaY * unit, behavior: 'instant' })
+  }
+
+  try {
+    childWindow.addEventListener('wheel', onWheel, { capture: true, passive: false })
+  } catch {
+    return () => {}
+  }
+
+  return () => {
+    try {
+      childWindow.removeEventListener('wheel', onWheel, true)
+    } catch {
+      // iframe already torn down
+    }
+  }
+}
+
 export default function KorgeSolitaireEmbed() {
   const iframeSrc = korgeSolitaireIndexUrl()
   let detachTouchScrollLock: (() => void) | undefined
+  let detachWheelForwarding: (() => void) | undefined
 
   onCleanup(() => {
     detachTouchScrollLock?.()
     detachTouchScrollLock = undefined
+    detachWheelForwarding?.()
+    detachWheelForwarding = undefined
   })
 
   return (
-    <div class="mt-6 mb-8">
+    <div class="mt-6">
       <h3 class="mb-3 text-lg font-semibold text-neutral-900">Solitaire Interactive Demo</h3>
       <div class="korge-solitaire-embed-shell relative mx-auto w-full max-w-full overflow-hidden rounded-lg border border-neutral-200 bg-neutral-900 shadow-md">
         <div class="korge-solitaire-embed-ratio">
@@ -87,6 +131,8 @@ export default function KorgeSolitaireEmbed() {
               const iframe = event.currentTarget
               detachTouchScrollLock?.()
               detachTouchScrollLock = attachTouchScrollLockToParentDocument(iframe)
+              detachWheelForwarding?.()
+              detachWheelForwarding = attachWheelForwardingToParentWindow(iframe)
             }}
           />
         </div>
