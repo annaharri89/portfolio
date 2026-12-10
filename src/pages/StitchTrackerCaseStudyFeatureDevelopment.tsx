@@ -32,13 +32,13 @@ function FeatureDevelopmentContent() {
               </h3>
               <p class="case-study__section-lead" style={{ 'margin-top': 'var(--spacing-sm)' }}>
                 Stitch Counter V2 is a local-first craft app on Google Play. These
-                notes cover how I set up architecture, Room, zip backup, and UI
-                state so new features do not turn into one-off fixes.
+                notes cover how I set up architecture, Room, and UI state so new
+                features do not turn into one-off fixes.
               </p>
               <div class="case-study__hero-chips">
                 <span class="case-study__chip">Kotlin · Compose · Room</span>
                 <span class="case-study__chip">Local-first, no cloud account</span>
-                <span class="case-study__chip">Zip backup and restore</span>
+                <span class="case-study__chip">Debounced autosave</span>
               </div>
             </div>
           </div>
@@ -66,7 +66,11 @@ function FeatureDevelopmentContent() {
                     <span class="case-study__bullet-dot" aria-hidden />
                     <span>
                       <strong>Reliability by design: </strong>Validation and typed
-                      failures on backup and restore, not just the happy path.
+                      failures, not just the happy path. Backup and restore has its{' '}
+                      <A href={ROUTES.STITCH_COUNTER_V2_CASE_STUDY_BACKUP_RESTORE} class="text-accent-link">
+                        own case study
+                      </A>
+                      .
                     </span>
                   </div>
                   <div class="case-study__bullet">
@@ -234,82 +238,6 @@ function FeatureDevelopmentContent() {
                   caption="Room DAO"
                   enlargedDescription="Kotlin Room DAO with Flow queries and suspend writes"
                   variant="strip"
-                />
-              </div>
-            </div>
-          </section>
-
-          <section class="case-study__section">
-            <p class="case-study__kicker">Problem</p>
-            <h3 class="case-study__section-title case-study__section-title--accent">
-              Users need to move their library to a new phone
-            </h3>
-            <p class="case-study__section-lead">
-              Privacy-first meant no cloud sync. Users still needed a way to move
-              a full library (metadata plus images) to a new device without
-              corruption or a silent half-restore.
-            </p>
-            <div class="case-study__card">
-              <p class="case-study__kicker">Approach · Data safety</p>
-              <h4 class="case-study__block-title">
-                Zip backup and restore with validation
-              </h4>
-              <div class="case-study__block">
-                <h4>What it does</h4>
-                <p>
-                  Export and restore full app data locally: a zip with a JSON file
-                  for metadata plus each project photo as its own image file, typed
-                  failures, and clear success or error messaging in Settings. No
-                  cloud account required.{' '}
-                  <A href={ROUTES.STITCH_COUNTER_V2_CASE_STUDY_BACKUP_RESTORE} class="text-accent-link">
-                    Read the full backup and restore case study
-                  </A>
-                  .
-                </p>
-              </div>
-              <div class="case-study__block">
-                <h4>Details</h4>
-                <ul>
-                  <li>
-                    Validation before restore so invalid payloads fail safely
-                    instead of crashing mid-import
-                  </li>
-                  <li>
-                    Clear feedback for success and failure so users know whether
-                    the library landed
-                  </li>
-                  <li>
-                    Missing or malformed files handled so behavior stays predictable
-                  </li>
-                </ul>
-              </div>
-              <div class="case-study__block">
-                <h4>Outcome</h4>
-                <p>
-                  Users can export a zip and restore on another device. The app
-                  stays offline-first, and support has one file to ask about when
-                  something goes wrong.
-                </p>
-              </div>
-              <div class="case-study__block">
-                <h4>Takeaway</h4>
-                <p>
-                  Backup is a product feature for a local-first app. Invalid
-                  restores need the same attention as the happy-path export.
-                </p>
-              </div>
-              <div class="case-study__row--2">
-                <CaseStudyImage
-                  src={`${IMG_DEV}/case2_backup_restore_settings.png`}
-                  caption="Backup &amp; restore UI"
-                  enlargedDescription="Settings screen with Backup and Restore export and import actions"
-                  variant="pair"
-                />
-                <CaseStudyImage
-                  src={`${IMG_DEV}/case2_backup_backup_manager.png`}
-                  caption="BackupManager"
-                  enlargedDescription="Kotlin BackupManager creating backup zip with JSON and image files"
-                  variant="pair"
                 />
               </div>
             </div>

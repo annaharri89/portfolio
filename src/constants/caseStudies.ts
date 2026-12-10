@@ -36,12 +36,13 @@ export const CASE_STUDIES: CaseStudyEntry[] = [
     project: 'stitch-counter-v2',
     title: 'Feature development',
     summary:
-      'Architecture, Room data, zip backup and restore with typed failures, and UI state tied to real storage.',
-    chips: ['Kotlin · Compose · Room', 'Local-first, no cloud account', 'Zip backup and restore'],
+      'Architecture, Room data, layered use cases, and UI state tied to real storage.',
+    chips: ['Kotlin · Compose · Room', 'Local-first, no cloud account', 'Debounced autosave'],
     href: ROUTES.STITCH_COUNTER_V2_CASE_STUDY_FEATURE_DEVELOPMENT,
   },
   {
     id: 'stitch-backup-restore',
+    featured: true,
     project: 'stitch-counter-v2',
     title: 'Backup and restore',
     summary:
@@ -69,11 +70,16 @@ export const CASE_STUDIES: CaseStudyEntry[] = [
   },
 ]
 
+function sortFeaturedFirst(studies: CaseStudyEntry[]): CaseStudyEntry[] {
+  return [...studies].sort((a, b) => Number(!!b.featured) - Number(!!a.featured))
+}
+
+/** Featured studies first; otherwise keeps the order of {@link CASE_STUDIES}. */
 export function getCaseStudiesForProject(project: CaseStudyProjectKey): CaseStudyEntry[] {
-  return CASE_STUDIES.filter((study) => study.project === project)
+  return sortFeaturedFirst(CASE_STUDIES.filter((study) => study.project === project))
 }
 
 /** Featured studies first; otherwise keeps the order of {@link CASE_STUDIES}. */
 export function getCaseStudiesFeaturedFirst(): CaseStudyEntry[] {
-  return [...CASE_STUDIES].sort((a, b) => Number(!!b.featured) - Number(!!a.featured))
+  return sortFeaturedFirst(CASE_STUDIES)
 }

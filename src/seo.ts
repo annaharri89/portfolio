@@ -122,7 +122,7 @@ export const ROUTE_SEO: Record<string, RouteSeoEntry> = {
 	[STITCH_COUNTER_V2_CASE_STUDY_FEATURE_DEVELOPMENT_PATH]: {
 		title: "Stitch Counter V2 case study — feature development",
 		description:
-			"How Stitch Counter V2 is structured: layered Compose architecture, Room data, zip backup and restore with typed failures, and state-driven UI.",
+			"How Stitch Counter V2 is structured: layered Compose architecture, Room data, debounced autosave, and state-driven UI.",
 		canonicalPath: STITCH_COUNTER_V2_CASE_STUDY_FEATURE_DEVELOPMENT_PATH,
 		ogImagePath: "/work/android-feature-development/case1_data_library.png",
 		ogImageAlt:

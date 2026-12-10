@@ -36,7 +36,7 @@ export const HOME_SHOWCASE_PROJECTS: readonly HomeShowcaseProject[] = [
     homeSummary:
       'Local-first Android app in production on Google Play—Compose, Room library with photos, zip backup to move projects phone-to-phone with no cloud.',
     summary:
-      'Consumer Android on Google Play production: Jetpack Compose + Material 3 + Hilt, Room project library with Coil-backed photos (capped JPEGs) and DataStore-driven themes. Product stance is privacy-first—no in-app analytics. Zip backup pairs kotlinx.serialization metadata with embedded JPEG bytes so crafters migrate libraries phone-to-phone without cloud infrastructure.',
+      'Consumer Android on Google Play production: Jetpack Compose + Material 3 + Hilt, Room project library with Coil-backed photos (capped JPEGs) and DataStore-driven themes. Product stance is privacy-first—no in-app analytics. Zip backup pairs kotlinx.serialization metadata with each project photo as its own JPEG file so crafters migrate libraries phone-to-phone without cloud infrastructure.',
     year: '2025–2026',
     tags: ['Kotlin', 'Jetpack Compose', 'Swift', 'SwiftUI'],
     highlights: [
