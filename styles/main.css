@@ -2359,6 +2359,15 @@ svg.github-mark path,
   margin-bottom: 0;
 }
 
+/* Solitaire: tighten the gap between the live demo card and the case studies below */
+.solitaire-detail.project-detail {
+  padding-bottom: 0;
+}
+
+.solitaire-detail .project-detail-section {
+  margin-bottom: 0;
+}
+
 .stitch-tracker-detail .project-header {
   gap: var(--spacing-sm);
 }
