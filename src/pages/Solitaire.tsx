@@ -6,6 +6,7 @@ import ProjectDetailMetricGrid from '../components/ProjectDetailMetricGrid'
 import ProjectDetailStatTile from '../components/ProjectDetailStatTile'
 import { cardGamesCiBadgeSrc } from '../constants/cardGamesStatusBadges'
 import { ROUTES } from '../constants/routes'
+import ProjectCaseStudyCards from '../components/caseStudy/ProjectCaseStudyCards'
 import { isUpworkMode, UPWORK_PROFILE_URL } from '../constants/upwork'
 
 function korgeSolitairePublicBase(): string {
@@ -28,7 +29,7 @@ export default function Solitaire() {
         leadingIconAlt="KMPCardGames project icon"
         variant="compact"
       />
-      <section class="project-detail">
+      <section class="project-detail solitaire-detail">
         <div class="site-container">
           <div class="project-detail-section">
             <div class="project-header">
@@ -40,8 +41,6 @@ export default function Solitaire() {
                 a foundation the company can ship and extend, not a throwaway demo.
               </p>
               <ProjectDetailMetricGrid columns="2">
-                <ProjectDetailStatTile label="Company" value="Batteries Included, LLC" metric={false} />
-                <ProjectDetailStatTile label="Role" value="Lead developer" metric={false} />
                 <ProjectDetailStatTile
                   label="Kotlin in the shared layer"
                   value="~96% of app code; ~600 lines platform-only"
@@ -131,6 +130,7 @@ export default function Solitaire() {
           </div>
         </div>
       </section>
+      <ProjectCaseStudyCards project="solitaire" />
     </>
   )
 }

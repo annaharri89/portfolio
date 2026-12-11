@@ -345,7 +345,7 @@ img.home-layout-bento-tile-visual[src*='stitch_counter_v2'] {
   filter: drop-shadow(0 4px 10px var(--color-shadow));
 }
 
-img.home-layout-bento-tile-visual[src*='kmp-solitaire-app-icon.png'] {
+img.home-layout-bento-tile-visual[src*='korge-solitaire/app-icon.png'] {
   border-radius: 22.37%;
 }
 

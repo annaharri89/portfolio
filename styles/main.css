@@ -2307,14 +2307,14 @@ svg.github-mark path,
   box-shadow: var(--shadow-md);
 }
 
-.project-header-row > img[src*='kmp-solitaire-app-icon.png'] {
+.project-header-row > img[src*='korge-solitaire/app-icon.png'] {
   display: block;
   border-radius: 22.37%;
   background: transparent;
   object-fit: cover;
 }
 
-.project-title-icon[src*='kmp-solitaire-app-icon.png'] {
+.project-title-icon[src*='korge-solitaire/app-icon.png'] {
   border-radius: 22.37%;
 }
 
@@ -2352,7 +2352,20 @@ svg.github-mark path,
 /* Stitch Counter V2: less vertical padding between overview and embedded case studies */
 .stitch-tracker-detail.project-detail {
   padding-top: var(--spacing-lg);
-  padding-bottom: var(--spacing-md);
+  padding-bottom: 0;
+}
+
+.stitch-tracker-detail .project-detail-section {
+  margin-bottom: 0;
+}
+
+/* Solitaire: tighten the gap between the live demo card and the case studies below */
+.solitaire-detail.project-detail {
+  padding-bottom: 0;
+}
+
+.solitaire-detail .project-detail-section {
+  margin-bottom: 0;
 }
 
 .stitch-tracker-detail .project-header {
