@@ -1,6 +1,6 @@
 import { useCaseStudyLightboxOpen } from './CaseStudyLightbox'
 
-export type CaseStudyImageVariant = 'hero' | 'default' | 'strip' | 'pair'
+export type CaseStudyImageVariant = 'hero' | 'default' | 'strip' | 'pair' | 'inline'
 
 interface CaseStudyImageProps {
   src: string
@@ -14,6 +14,7 @@ const variantClass: Record<CaseStudyImageVariant, string> = {
   default: 'case-study__thumb-btn--default',
   strip: 'case-study__thumb-btn--strip',
   pair: 'case-study__thumb-btn--pair',
+  inline: 'case-study__thumb-btn--inline',
 }
 
 export default function CaseStudyImage({
