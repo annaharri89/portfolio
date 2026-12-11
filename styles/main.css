@@ -2352,7 +2352,11 @@ svg.github-mark path,
 /* Stitch Counter V2: less vertical padding between overview and embedded case studies */
 .stitch-tracker-detail.project-detail {
   padding-top: var(--spacing-lg);
-  padding-bottom: var(--spacing-md);
+  padding-bottom: 0;
+}
+
+.stitch-tracker-detail .project-detail-section {
+  margin-bottom: 0;
 }
 
 .stitch-tracker-detail .project-header {

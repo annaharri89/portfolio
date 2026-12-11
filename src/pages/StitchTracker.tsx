@@ -218,16 +218,6 @@ function StitchTrackerPage() {
                 >
                   Get Stitch Counter on Google Play
                 </a>
-                <Show when={!isUpworkMode}>
-                  <a href={ROUTES.STITCH_COUNTER_V2_PRIVACY_POLICY} class="project-link">
-                    Privacy Policy
-                  </a>
-                  <a href={ROUTES.STITCH_COUNTER_V2_EULA} class="project-link">
-                    EULA
-                  </a>
-                </Show>
-              </div>
-              <div class="project-links">
                 <Show
                   when={isUpworkMode}
                   fallback={
@@ -246,6 +236,17 @@ function StitchTrackerPage() {
                   </a>
                 </Show>
               </div>
+              <Show when={!isUpworkMode}>
+                <p class="text-sm text-neutral-600">
+                  <a href={ROUTES.STITCH_COUNTER_V2_PRIVACY_POLICY} class="text-accent-link">
+                    Privacy Policy
+                  </a>
+                  <span aria-hidden="true"> · </span>
+                  <a href={ROUTES.STITCH_COUNTER_V2_EULA} class="text-accent-link">
+                    EULA
+                  </a>
+                </p>
+              </Show>
             </div>
           </div>
         </div>
