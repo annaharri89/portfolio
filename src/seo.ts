@@ -3,6 +3,7 @@ import {
 	CONTACT_PATH,
 	HOME_PATH,
 	ROUTES,
+	SOLITAIRE_CASE_STUDY_MEMORY_PATH,
 	SOLITAIRE_CASE_STUDY_SHARED_ARCHITECTURE_PATH,
 	STITCH_COUNTER_V2_BETA_PATH,
 	STITCH_COUNTER_V2_CASE_STUDY_BACKUP_RESTORE_PATH,
@@ -75,6 +76,7 @@ const MAIN_SITE_PRERENDER_PATHS = [
 	STITCH_COUNTER_V2_BETA_PATH,
 	ROUTES.SOLITAIRE,
 	SOLITAIRE_CASE_STUDY_SHARED_ARCHITECTURE_PATH,
+	SOLITAIRE_CASE_STUDY_MEMORY_PATH,
 ] as const;
 
 const UPWORK_PRERENDER_PATHS = [
@@ -91,6 +93,7 @@ const UPWORK_PRERENDER_PATHS = [
 	ROUTES.HPF_PULSE,
 	ROUTES.SOLITAIRE,
 	SOLITAIRE_CASE_STUDY_SHARED_ARCHITECTURE_PATH,
+	SOLITAIRE_CASE_STUDY_MEMORY_PATH,
 ] as const;
 
 export const PORTFOLIO_PRERENDER_PATHS = isUpworkMode
@@ -243,6 +246,15 @@ export const ROUTE_SEO: Record<string, RouteSeoEntry> = {
 		description:
 			"How one Kotlin Multiplatform module holds Solitaire and FreeCell rules and tests while a thin KorGE client runs them on Android, iOS, web, and desktop JVM.",
 		canonicalPath: SOLITAIRE_CASE_STUDY_SHARED_ARCHITECTURE_PATH,
+		ogImagePath: "/korge-solitaire/app-icon.png",
+		ogImageAlt: "Kotlin Multiplatform solitaire app icon",
+		twitterCard: "summary_large_image",
+	},
+	[SOLITAIRE_CASE_STUDY_MEMORY_PATH]: {
+		title: "Solitaire & FreeCell case study — why a Kotlin Multiplatform app kept its memory after leaving a screen",
+		description:
+			"How heap dumps traced three leaks in a Kotlin Multiplatform app's shared code, and what seven builds measured on a real Android phone showed: about 1.3 GB held after three games down to about 300 MB.",
+		canonicalPath: SOLITAIRE_CASE_STUDY_MEMORY_PATH,
 		ogImagePath: "/korge-solitaire/app-icon.png",
 		ogImageAlt: "Kotlin Multiplatform solitaire app icon",
 		twitterCard: "summary_large_image",

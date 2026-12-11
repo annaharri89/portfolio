@@ -22,6 +22,8 @@ export const HPF_PULSE_PATH = "/hpf-pulse";
 export const SOLITAIRE_PATH = "/solitaire";
 export const SOLITAIRE_CASE_STUDY_SHARED_ARCHITECTURE_PATH =
 	"/solitaire/case-studies/shared-kmp-architecture";
+export const SOLITAIRE_CASE_STUDY_MEMORY_PATH =
+	"/solitaire/case-studies/memory-and-leaks";
 
 export const ROUTES = {
 	HOME: HOME_PATH,
@@ -44,4 +46,5 @@ export const ROUTES = {
 	SOLITAIRE: SOLITAIRE_PATH,
 	SOLITAIRE_CASE_STUDY_SHARED_ARCHITECTURE:
 		SOLITAIRE_CASE_STUDY_SHARED_ARCHITECTURE_PATH,
+	SOLITAIRE_CASE_STUDY_MEMORY: SOLITAIRE_CASE_STUDY_MEMORY_PATH,
 } as const;

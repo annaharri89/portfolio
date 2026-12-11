@@ -68,6 +68,16 @@ export const CASE_STUDIES: CaseStudyEntry[] = [
     chips: ['~96% shared Kotlin', '174 shared test cases', '4 targets, 1 rules engine'],
     href: ROUTES.SOLITAIRE_CASE_STUDY_SHARED_ARCHITECTURE,
   },
+  {
+    id: 'solitaire-memory',
+    featured: true,
+    project: 'solitaire',
+    title: 'Why a Kotlin Multiplatform app kept its memory after leaving a screen',
+    summary:
+      'Heap dumps traced three leaks in shared Kotlin code that kept closed screens\' images in memory; release builds measured on an Android phone show memory coming back after every game, and an iPhone and an iPad confirm the result.',
+    chips: ['~1.3 GB → ~300 MB after three games', 'Release builds · 3 runs each', 'Three leaks fixed'],
+    href: ROUTES.SOLITAIRE_CASE_STUDY_MEMORY,
+  },
 ]
 
 function sortFeaturedFirst(studies: CaseStudyEntry[]): CaseStudyEntry[] {
